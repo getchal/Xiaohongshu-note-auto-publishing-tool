@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小红书发布台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">小红书</span>
+    <span class="title">发布台</span>
+    <span class="ver" id="ver">v-</span>
+  </div>
+  <div class="badges">
+    <span class="badge" id="badge-key">密钥 …</span>
+    <span class="badge" id="badge-login">登录态 …</span>
+    <button class="btn ghost" id="btn-login">扫码登录</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- 左：需求表单 + 笔记列表 -->
+  <aside class="panel form-panel">
+    <h2>这次想发什么</h2>
+    <label class="field">
+      <span>主题 <em>必填，可以写一句话</em></span>
+      <textarea id="theme" rows="3" placeholder="例：秋天露营装备清单，预算 1000 以内"></textarea>
+    </label>
+    <div class="row">
+      <label class="field">
+        <span>风格</span>
+        <input id="style" placeholder="专业 / 轻松 / 种草">
+      </label>
+      <label class="field narrow">
+        <span>篇数</span>
+        <input id="count" type="number" min="1" max="3" value="1">
+      </label>
+    </div>
+    <label class="field">
+      <span>目标受众</span>
+      <input id="audience" placeholder="20-30岁男性">
+    </label>
+    <label class="field">
+      <span>补充要求 <em>可选</em></span>
+      <textarea id="extra" rows="2" placeholder="例：要有具体的价格和品牌型号，别太官方"></textarea>
+    </label>
+    <button class="btn primary wide" id="btn-generate">生成文案 + 配图</button>
+
+    <div class="divider"></div>
+    <div class="list-head">
+      <h3>我的笔记</h3>
+      <span class="count" id="count-summary"></span>
+    </div>
+    <div class="note-list" id="note-list"></div>
+  </aside>
+
+  <!-- 中：手机预览 -->
+  <section class="panel phone-panel">
+    <div class="phone-head">
+      <span>预览效果</span>
+      <span class="phone-hint" id="gear-hint">1080 × 1440</span>
+    </div>
+    <div class="phone">
+      <div class="phone-top">
+        <span>9:41</span>
+        <span class="phone-user">小红书用户</span>
+      </div>
+      <div class="phone-scroll">
+        <div class="cover" id="pv-cover" title="点击放大">
+          <div class="empty">还没有配图</div>
+        </div>
+        <div class="thumbs" id="pv-thumbs"></div>
+        <h1 class="pv-title" id="pv-title">标题会出现在这里</h1>
+        <div class="pv-body" id="pv-body">正文会出现在这里。</div>
+        <div class="pv-topics" id="pv-topics"></div>
+        <div class="pv-meta" id="pv-meta"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右：核对 + 编辑 + 发布 -->
+  <section class="panel side-panel">
+    <h2>核对后发布</h2>
+    <div class="checks" id="checks">
+      <div class="check" id="chk-title"><i></i><span>标题</span><b></b></div>
+      <div class="check" id="chk-body"><i></i><span>正文</span><b></b></div>
+      <div class="check" id="chk-images"><i></i><span>配图</span><b></b></div>
+      <div class="check" id="chk-topics"><i></i><span>话题</span><b></b></div>
+    </div>
+
+    <div class="gallery-wrap">
+      <div class="gallery-head">
+        <span>配图</span>
+        <span class="gallery-hint">点击任意一张查看大图</span>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+
+    <div class="edit-block">
+      <button class="btn ghost small" id="btn-toggle-edit">编辑内容 ▾</button>
+      <div class="edit-body" id="edit-body" hidden>
+        <label class="field"><span>标题</span><input id="ed-title"></label>
+        <label class="field"><span>正文</span><textarea id="ed-body" rows="8"></textarea></label>
+        <label class="field"><span>话题 <em>逗号分隔，不带 #</em></span><input id="ed-tags"></label>
+        <button class="btn ghost wide" id="btn-save">保存修改</button>
+      </div>
+    </div>
+
+    <label class="confirm">
+      <input type="checkbox" id="confirm">
+      <span>我已预览确认，内容可以发布</span>
+    </label>
+    <button class="btn primary wide" id="btn-publish" disabled>一键发布</button>
+    <div class="result" id="result"></div>
+
+    <div class="hint">
+      发布时会自动打开 Chrome 完成上传、填标题正文、选话题、点发布，全程约 1–2 分钟，请不要操作那个窗口。
+    </div>
+  </section>
+</main>
+
+<!-- 底部：任务日志 -->
+<section class="logbar" id="logbar">
+  <div class="log-head" id="log-head">
+    <span class="dot" id="log-dot"></span>
+    <span id="log-title">就绪</span>
+    <span class="log-toggle" id="log-toggle">收起</span>
+  </div>
+  <pre class="log-body" id="log-body"></pre>
+</section>
+
+<!-- 全屏查看配图 -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" alt="配图">
+  </div>
+  <button class="lb-btn lb-prev" id="lb-prev" title="上一张 (←)">‹</button>
+  <button class="lb-btn lb-next" id="lb-next" title="下一张 (→)">›</button>
+  <button class="lb-btn lb-close" id="lb-close" title="关闭 (Esc)">✕</button>
+  <div class="lb-bar">
+    <span id="lb-caption">1 / 1</span>
+    <span class="lb-hint">点击图片切换 100% 原始尺寸 · ← → 翻页 · Esc 关闭</span>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

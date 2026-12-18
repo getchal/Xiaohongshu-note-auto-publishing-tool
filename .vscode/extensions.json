@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.debugpy",
+    "ms-python.vscode-pylance",
+    "ms-ceintl.vscode-language-pack-zh-hans",
+    "tamasfe.even-better-toml"
+  ],
+  "unwantedRecommendations": []
+}

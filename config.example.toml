@@ -1,0 +1,43 @@
+# 小红书笔记配置模板
+# 复制为 config.toml 后按需修改：cp config.example.toml config.toml
+#
+# 密钥不写在这里。API Key 放在 .env：
+#   DEEPSEEK_API_KEY=sk-xxxx
+
+[llm]
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+temperature = 0.7
+timeout = 90
+max_retries = 4
+backoff = 2.0
+
+[content]
+theme = "人文摄影"
+style = "专业"
+target_audience = "20-30岁男性"
+title_max_chars = 19
+tags_min = 3
+tags_max = 5
+
+[images]
+per_note = 3
+width = 1080
+height = 1440
+browser_channel = "auto"
+device_scale_factor = 1
+
+[output]
+dir = "output"
+state_db = "output/state.db"
+log_file = "output/logs/app.log"
+
+[logging]
+level = "INFO"
+max_bytes = 5242880
+backup_count = 3
+
+[publish]
+confirm_before_publish = true
+interval_seconds = 45
+login_timeout = 300

@@ -1,0 +1,40 @@
+# ---- 密钥与登录态，绝对不能提交 ----
+.env
+.env.*
+!.env.example
+redbook_auth_state.json
+redbook_auth_state*.json
+cookies*.json
+
+# ---- 运行时产物 ----
+output/
+*.log
+state.db
+state.db-*
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+.venv_t/
+.deps/
+.tmp/
+*.egg-info/
+.pytest_cache/
+
+# ---- 本机个性化配置 ----
+config.local.toml
+
+# ---- uv / 工具包运行时 ----
+.uv-cache/
+.uv-python/
+xhs_cookies.json
+xhs_toolkit.log
+data/
+
+# ---- Selenium 驱动缓存 ----
+.selenium-cache/
+
+# ---- 本机个性化 / 运行截图（不提交）----
+/config.toml
+/publish_error_screenshot.png

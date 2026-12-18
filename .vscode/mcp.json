@@ -1,0 +1,32 @@
+{
+  // 小红书 MCP 服务器（工具包自带，stdio 模式）
+  //
+  // 你这台 VS Code 1.143.1 已内置 GitHub Copilot Chat（GitHub.copilot-chat 0.71.0），
+  // 具备 MCP 客户端能力，登录 GitHub 账号后即可使用（Copilot Free 额度也行）。
+  //
+  // 使用方式：
+  //   1. 打开本文件夹，允许「工作区信任」（Workspace Trust）——工作区 MCP 服务器需要它
+  //   2. Ctrl+Alt+I 打开 Chat，切到 Agent 模式
+  //   3. 命令面板执行「MCP: List Servers」→ 选中 xiaohongshu → Start
+  //      （「Show Output」可以看到服务器日志，排查时用）
+  //   4. 在对话框的工具图标里确认 xiaohongshu 的工具已勾选
+  //
+  // 暴露的工具：smart_publish_note / login_xiaohongshu / get_creator_data_analysis /
+  //            check_task_status / get_task_result / test_connection
+  //
+  // 换成 SSE 模式（Claude Desktop、Cherry Studio 等）：
+  //   "xiaohongshu-sse": { "type": "sse", "url": "http://127.0.0.1:8000/sse" }
+  //   并先运行「⑪ 启动 MCP 服务器（SSE）」任务。
+  "servers": {
+    "xiaohongshu": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["-m", "src.server.mcp_server", "--stdio"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}
